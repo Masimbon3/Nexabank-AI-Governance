@@ -44,3 +44,19 @@ def test_policy_effective_window() -> None:
 
     assert is_effective(datetime.now(UTC) - timedelta(days=1), None)
     assert not is_effective(datetime.now(UTC) + timedelta(days=1), None)
+
+
+def test_missing_fact_does_not_match_negative_operator() -> None:
+    result = evaluate_rules(
+        [
+            {
+                "rule_id": "not-blocked",
+                "conditions": [{"field": "region", "operator": "ne", "value": "blocked"}],
+                "outcome": "allow",
+                "rationale": "Region is not blocked.",
+            }
+        ],
+        {},
+    )
+    assert result[0] == "review"
+    assert result[1] is None
