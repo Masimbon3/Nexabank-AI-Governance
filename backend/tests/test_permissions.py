@@ -34,3 +34,27 @@ def test_read_only_executive_cannot_evaluate_or_change_policies() -> None:
     assert "policies:read" in permissions
     assert "policies:evaluate" not in permissions
     assert "policies:write" not in permissions
+
+
+def test_security_administrator_can_manage_risks_signals_and_incidents() -> None:
+    permissions = ROLE_PERMISSIONS["security_administrator"]
+    required = {
+        "risks:read", "risks:write", "signals:read", "signals:write",
+        "incidents:read", "incidents:write",
+    }
+    assert required <= permissions
+
+
+def test_incident_responder_can_manage_incidents_but_not_policies_or_risks() -> None:
+    permissions = ROLE_PERMISSIONS["incident_responder"]
+    assert {"signals:read", "signals:write", "incidents:read", "incidents:write"} <= permissions
+    assert "risks:write" not in permissions
+    assert "policies:write" not in permissions
+
+
+def test_auditor_has_read_only_operations_access() -> None:
+    permissions = ROLE_PERMISSIONS["auditor"]
+    assert {"risks:read", "signals:read", "incidents:read"} <= permissions
+    assert "risks:write" not in permissions
+    assert "signals:write" not in permissions
+    assert "incidents:write" not in permissions
