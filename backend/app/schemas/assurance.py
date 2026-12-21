@@ -82,5 +82,6 @@ class ReportRead(BaseModel):
     conclusion: ReportConclusion
     executive_summary: str
     report_snapshot: dict[str, Any]
+    snapshot_digest: str
     issued_by: str
     issued_at: datetime
