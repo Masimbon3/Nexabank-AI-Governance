@@ -8,6 +8,7 @@ FastAPI service for Nexa, an industry-agnostic enterprise AI governance, risk, s
 - Risk registers, security signals and incident lifecycle management.
 - Append-only, per-tenant SHA-256 audit chains.
 - Evidence provenance, digest verification and control-reference links.
+- Assessment lifecycle, severity-rated findings, remediation ownership, evidence references and versioned assurance report snapshots.
 - Tenant-scoped audit verification and JSON export.
 - Alembic migrations and OpenAPI documentation outside production mode.
 
