@@ -4,9 +4,10 @@ from types import SimpleNamespace
 def conclusion_allowed(conclusion: str, findings: list[SimpleNamespace]) -> bool:
     if not findings:
         return conclusion == "effective"
-    if any(item.status in {"open", "in_progress"} for item in findings) and conclusion == "effective":
-        return False
-    return True
+    return not (
+        any(item.status in {"open", "in_progress"} for item in findings)
+        and conclusion == "effective"
+    )
 
 
 def test_no_findings_requires_effective_conclusion() -> None:
