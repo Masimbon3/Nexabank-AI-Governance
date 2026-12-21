@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.permissions import CurrentTenantUser, require_permission
 from app.db.session import get_db
+from app.models.entities import AuditEvent
 from app.models.tenant import Tenant, TenantMembership
 from app.schemas.tenants import MemberCreate, MemberRead, TenantRead
 
@@ -69,6 +70,17 @@ async def add_member(
         status="active",
     )
     db.add(member)
+    db.add(
+        AuditEvent(
+            tenant_id=user.tenant_id,
+            actor_id=user.subject,
+            action="tenant_member.created",
+            target_type="tenant_membership",
+            target_id=payload.user_id,
+            outcome="success",
+            event_data={"role": payload.role},
+        )
+    )
     await db.commit()
     await db.refresh(member)
     return member
