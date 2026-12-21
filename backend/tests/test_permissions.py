@@ -10,6 +10,9 @@ def test_auditor_is_read_only() -> None:
     assert "audit:read" in permissions
     assert "assets:write" not in permissions
     assert "members:manage" not in permissions
+    assert "evidence:read" in permissions
+    assert "evidence:write" not in permissions
+    assert "evidence:verify" not in permissions
 
 
 def test_read_only_executive_cannot_write_assets() -> None:
@@ -43,6 +46,7 @@ def test_security_administrator_can_manage_risks_signals_and_incidents() -> None
         "incidents:read", "incidents:write",
     }
     assert required <= permissions
+    assert {"evidence:read", "evidence:write", "evidence:verify", "audit:verify"} <= permissions
 
 
 def test_incident_responder_can_manage_incidents_but_not_policies_or_risks() -> None:
@@ -50,6 +54,8 @@ def test_incident_responder_can_manage_incidents_but_not_policies_or_risks() -> 
     assert {"signals:read", "signals:write", "incidents:read", "incidents:write"} <= permissions
     assert "risks:write" not in permissions
     assert "policies:write" not in permissions
+    assert "evidence:read" in permissions
+    assert "evidence:write" not in permissions
 
 
 def test_auditor_has_read_only_operations_access() -> None:
