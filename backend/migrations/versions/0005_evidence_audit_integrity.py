@@ -28,7 +28,7 @@ def upgrade() -> None:
         SELECT id, tenant_id, actor_id, action, target_type, target_id, outcome,
                correlation_id, event_data, created_at
         FROM audit_events ORDER BY tenant_id, created_at, id
-    """)).mappings()
+    """)).mappings().all()
     sequence_by_tenant = {}
     previous_by_tenant = {}
     for row in rows:
