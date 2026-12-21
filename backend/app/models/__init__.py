@@ -7,7 +7,9 @@ from app.models.tenant import Tenant, TenantMembership
 
 __all__ = [
     "AIAsset",
-    "AssuranceAssessment",\n    "AssuranceReport",\n    "AssessmentFinding", "AuditEvent", "Base", "EvidenceControlLink", "EvidenceRecord",
+    "AssuranceAssessment",
+    "AssuranceReport",
+    "AssessmentFinding", "AuditEvent", "Base", "EvidenceControlLink", "EvidenceRecord",
     "Incident", "Policy", "PolicyVersion", "RiskRecord", "SecuritySignal",
     "Tenant", "TenantMembership",
 ]
