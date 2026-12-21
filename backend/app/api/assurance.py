@@ -1,3 +1,5 @@
+import hashlib
+import json
 import uuid
 from typing import Annotated
 
@@ -207,18 +209,22 @@ async def issue_assurance_report(
         },
         "open_findings": sum(1 for item in findings if item.status in {"open", "in_progress"}),
     }
+    snapshot_digest = hashlib.sha256(
+        json.dumps(snapshot, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    ).hexdigest()
     report = AssuranceReport(
         tenant_id=user.tenant_id, assessment_id=assessment_id,
         report_version=(latest_version or 0) + 1, conclusion=payload.conclusion,
         executive_summary=payload.executive_summary, report_snapshot=snapshot,
-        issued_by=user.subject,
+        snapshot_digest=snapshot_digest, issued_by=user.subject,
     )
     db.add(report)
     db.add(AuditEvent(
         tenant_id=user.tenant_id, actor_id=user.subject, action="assurance_report.issued",
         target_type="assurance_report", target_id=str(report.id), outcome="success",
         event_data={"assessment_id": str(assessment_id), "version": report.report_version,
-                    "conclusion": report.conclusion, "finding_count": len(findings)},
+                    "conclusion": report.conclusion, "finding_count": len(findings),
+                    "snapshot_digest": snapshot_digest},
     ))
     await db.commit()
     await db.refresh(report)
