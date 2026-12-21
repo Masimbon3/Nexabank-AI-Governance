@@ -77,11 +77,11 @@ def upgrade() -> None:
 
 
     op.execute("""
-        CREATE OR REPLACE FUNCTION nexa_assurance_report_immutable() RETURNS trigger AS $
+        CREATE OR REPLACE FUNCTION nexa_assurance_report_immutable() RETURNS trigger AS $function$
         BEGIN
             RAISE EXCEPTION 'assurance_reports are immutable snapshots';
         END;
-        $ LANGUAGE plpgsql
+        $function$ LANGUAGE plpgsql
     """)
     op.execute("""
         CREATE TRIGGER trg_assurance_report_immutable
