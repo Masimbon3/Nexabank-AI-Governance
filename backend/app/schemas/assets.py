@@ -24,6 +24,6 @@ class AssetRead(BaseModel):
     owner: str
     business_function: str | None
     status: str
-    metadata: dict[str, Any]
+    metadata: dict[str, Any] = Field(validation_alias="metadata_json")
     created_at: datetime
     updated_at: datetime
