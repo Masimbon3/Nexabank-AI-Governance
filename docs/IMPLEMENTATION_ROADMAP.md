@@ -43,11 +43,19 @@ Exit criteria: deterministic policy tests, authorization tests, and evidence-bac
 
 ## Phase 4: Risk, monitoring, and incident operations
 
-- Add configurable risk assessments.
+Initial implementation is committed on `nexa-foundation`:
+- Add tenant-scoped risk records with 1 to 5 likelihood and impact scores, inherent and residual risk bands, ownership, treatment plans, and status tracking.
+- Add security signal ingestion with source metadata, severity, optional asset reference, and optional SHA-256 details digest.
+- Add signal triage and incident creation from a tenant-owned signal.
+- Add incident assignment, investigation, containment, resolution, and closure states with guarded transitions.
+- Record risk, signal, and incident changes in the tenant audit log.
+- Apply role-based permissions to operational endpoints.
+
+Remaining work:
 - Ingest telemetry through explicit connector adapters.
-- Normalize alerts and findings.
-- Add incident triage, assignment, investigation, and closure workflows.
+- Normalize and correlate alerts from connected sources.
 - Track connector health and data freshness.
+- Separate simulated data from verified live data in the operational interface.
 
 Exit criteria: operational records persist, alerts are traceable to sources, and simulated data is visibly separated from live data.
 
