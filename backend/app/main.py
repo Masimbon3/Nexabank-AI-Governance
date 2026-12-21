@@ -1,14 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import assets, health, policies, tenants
+from app.api import assets, health, operations, policies, tenants
 from app.core.config import get_settings
 
 settings = get_settings()
 
 app = FastAPI(
     title=settings.app_name,
-    version="0.3.0",
+    version="0.4.0",
     description="Enterprise AI governance, risk, security and accountability API.",
     docs_url="/docs" if settings.app_env != "production" else None,
     redoc_url="/redoc" if settings.app_env != "production" else None,
@@ -26,3 +26,4 @@ app.include_router(health.router)
 app.include_router(assets.router, prefix=settings.api_v1_prefix)
 app.include_router(tenants.router, prefix=settings.api_v1_prefix)
 app.include_router(policies.router, prefix=settings.api_v1_prefix)
+app.include_router(operations.router, prefix=settings.api_v1_prefix)
