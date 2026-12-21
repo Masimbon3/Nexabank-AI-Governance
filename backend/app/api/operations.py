@@ -18,6 +18,7 @@ from app.schemas.operations import (
     RiskStatusUpdate,
     SignalCreate,
     SignalRead,
+    SignalStatusUpdate,
 )
 from app.services.risk import validate_incident_transition
 
@@ -149,6 +150,34 @@ async def list_signals(
         .order_by(SecuritySignal.created_at.desc())
     )
     return list(result.all())
+
+
+@router.patch("/signals/{signal_id}/status", response_model=SignalRead)
+async def update_signal_status(
+    signal_id: uuid.UUID,
+    payload: SignalStatusUpdate,
+    user: Annotated[TenantUser, Depends(require_permission("signals:write"))],
+    db: DbSession,
+) -> SecuritySignal:
+    signal = await db.scalar(
+        select(SecuritySignal).where(
+            SecuritySignal.id == signal_id, SecuritySignal.tenant_id == user.tenant_id
+        )
+    )
+    if signal is None:
+        raise HTTPException(status_code=404, detail="Security signal not found")
+    if signal.status != "new":
+        raise HTTPException(status_code=409, detail="Only new signals can be triaged")
+    previous = signal.status
+    signal.status = payload.status
+    db.add(AuditEvent(
+        tenant_id=user.tenant_id, actor_id=user.subject, action="security_signal.triaged",
+        target_type="security_signal", target_id=str(signal.id), outcome="success",
+        event_data={"from": previous, "to": signal.status},
+    ))
+    await db.commit()
+    await db.refresh(signal)
+    return signal
 
 
 @router.post("/incidents", response_model=IncidentRead, status_code=status.HTTP_201_CREATED)
