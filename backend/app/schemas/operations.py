@@ -49,6 +49,8 @@ class RiskRead(BaseModel):
     residual_impact: int
     inherent_score: int
     residual_score: int
+    inherent_band: Literal["low", "medium", "high", "critical"]
+    residual_band: Literal["low", "medium", "high", "critical"]
     status: RiskStatus
     treatment_plan: str | None
     created_by: str
@@ -64,6 +66,10 @@ class SignalCreate(BaseModel):
     asset_id: UUID | None = None
     external_reference: str | None = Field(default=None, max_length=200)
     details_digest: str | None = Field(default=None, min_length=64, max_length=64, pattern=r"^[a-fA-F0-9]{64}$")
+
+
+class SignalStatusUpdate(BaseModel):
+    status: Literal["triaged", "dismissed"]
 
 
 class SignalRead(BaseModel):
