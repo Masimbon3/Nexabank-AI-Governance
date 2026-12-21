@@ -3,12 +3,14 @@ from typing import Any
 
 from app.schemas.policies import PolicyRule
 
+_MISSING = object()
+
 
 def _resolve_value(facts: dict[str, Any], field: str) -> Any:
     value: Any = facts
     for part in field.split("."):
         if not isinstance(value, dict) or part not in value:
-            return None
+            return _MISSING
         value = value[part]
     return value
 
@@ -17,6 +19,8 @@ def _matches(condition: dict[str, Any], facts: dict[str, Any]) -> bool:
     actual = _resolve_value(facts, condition["field"])
     expected = condition["value"]
     operator = condition["operator"]
+    if actual is _MISSING:
+        return False
 
     if operator == "eq":
         return actual == expected
