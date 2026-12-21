@@ -10,12 +10,12 @@ from app.db.session import get_db
 from app.models.tenant import Tenant, TenantMembership
 
 ROLE_PERMISSIONS: dict[str, set[str]] = {
-    "tenant_owner": {"tenant:read", "tenant:manage", "members:read", "members:manage", "assets:read", "assets:write", "audit:read"},
-    "security_administrator": {"tenant:read", "members:read", "assets:read", "assets:write", "audit:read"},
-    "ai_governance_lead": {"tenant:read", "assets:read", "assets:write", "audit:read"},
-    "auditor": {"tenant:read", "assets:read", "audit:read"},
-    "incident_responder": {"tenant:read", "assets:read", "audit:read"},
-    "read_only_executive": {"tenant:read", "assets:read"},
+    "tenant_owner": {"tenant:read", "tenant:manage", "members:read", "members:manage", "assets:read", "assets:write", "audit:read", "policies:read", "policies:write", "policies:activate", "policies:evaluate"},
+    "security_administrator": {"tenant:read", "members:read", "assets:read", "assets:write", "audit:read", "policies:read", "policies:write", "policies:activate", "policies:evaluate"},
+    "ai_governance_lead": {"tenant:read", "assets:read", "assets:write", "audit:read", "policies:read", "policies:write", "policies:activate", "policies:evaluate"},
+    "auditor": {"tenant:read", "assets:read", "audit:read", "policies:read", "policies:evaluate"},
+    "incident_responder": {"tenant:read", "assets:read", "audit:read", "policies:read", "policies:evaluate"},
+    "read_only_executive": {"tenant:read", "assets:read", "policies:read"},
 }
 
 
