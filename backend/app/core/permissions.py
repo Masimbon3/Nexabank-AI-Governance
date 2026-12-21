@@ -10,12 +10,36 @@ from app.db.session import get_db
 from app.models.tenant import Tenant, TenantMembership
 
 ROLE_PERMISSIONS: dict[str, set[str]] = {
-    "tenant_owner": {"tenant:read", "tenant:manage", "members:read", "members:manage", "assets:read", "assets:write", "audit:read", "policies:read", "policies:write", "policies:activate", "policies:evaluate", "risks:read", "risks:write", "signals:read", "signals:write", "incidents:read", "incidents:write"},
-    "security_administrator": {"tenant:read", "members:read", "assets:read", "assets:write", "audit:read", "policies:read", "policies:write", "policies:activate", "policies:evaluate"},
-    "ai_governance_lead": {"tenant:read", "assets:read", "assets:write", "audit:read", "policies:read", "policies:write", "policies:activate", "policies:evaluate"},
-    "auditor": {"tenant:read", "assets:read", "audit:read", "policies:read", "policies:evaluate", "risks:read", "risks:write", "signals:read", "signals:write", "incidents:read", "incidents:write"},
-    "incident_responder": {"tenant:read", "assets:read", "audit:read", "policies:read", "policies:evaluate"},
-    "read_only_executive": {"tenant:read", "assets:read", "policies:read", "risks:read", "signals:read", "incidents:read"},
+    "tenant_owner": {
+        "tenant:read", "tenant:manage", "members:read", "members:manage",
+        "assets:read", "assets:write", "audit:read",
+        "policies:read", "policies:write", "policies:activate", "policies:evaluate",
+        "risks:read", "risks:write", "signals:read", "signals:write",
+        "incidents:read", "incidents:write",
+    },
+    "security_administrator": {
+        "tenant:read", "members:read", "assets:read", "assets:write", "audit:read",
+        "policies:read", "policies:write", "policies:activate", "policies:evaluate",
+        "risks:read", "risks:write", "signals:read", "signals:write",
+        "incidents:read", "incidents:write",
+    },
+    "ai_governance_lead": {
+        "tenant:read", "assets:read", "assets:write", "audit:read",
+        "policies:read", "policies:write", "policies:activate", "policies:evaluate",
+        "risks:read", "risks:write", "signals:read", "incidents:read",
+    },
+    "auditor": {
+        "tenant:read", "assets:read", "audit:read", "policies:read", "policies:evaluate",
+        "risks:read", "signals:read", "incidents:read",
+    },
+    "incident_responder": {
+        "tenant:read", "assets:read", "audit:read", "policies:read", "policies:evaluate",
+        "risks:read", "signals:read", "signals:write", "incidents:read", "incidents:write",
+    },
+    "read_only_executive": {
+        "tenant:read", "assets:read", "policies:read",
+        "risks:read", "signals:read", "incidents:read",
+    },
 }
 
 
