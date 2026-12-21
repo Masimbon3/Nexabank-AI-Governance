@@ -6,6 +6,7 @@ from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.entities import Base
+from app.services.risk import risk_band
 
 
 class RiskRecord(Base):
@@ -35,6 +36,14 @@ class RiskRecord(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
+
+    @property
+    def inherent_band(self) -> str:
+        return risk_band(self.inherent_score)
+
+    @property
+    def residual_band(self) -> str:
+        return risk_band(self.residual_score)
 
 
 class SecuritySignal(Base):
