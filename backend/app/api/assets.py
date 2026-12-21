@@ -1,11 +1,11 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.auth import CurrentPrincipal
+from app.core.permissions import CurrentTenantUser, TenantUser, require_permission
 from app.db.session import get_db
 from app.models import AIAsset, AuditEvent
 from app.schemas.assets import AssetCreate, AssetRead
@@ -16,7 +16,9 @@ DbSession = Annotated[AsyncSession, Depends(get_db)]
 
 @router.post("", response_model=AssetRead, status_code=status.HTTP_201_CREATED)
 async def create_asset(
-    payload: AssetCreate, principal: CurrentPrincipal, db: DbSession
+    payload: AssetCreate,
+    principal: Annotated[TenantUser, Depends(require_permission("assets:write"))],
+    db: DbSession,
 ) -> AIAsset:
     asset = AIAsset(
         tenant_id=principal.tenant_id,
@@ -47,7 +49,7 @@ async def create_asset(
 
 @router.get("", response_model=list[AssetRead])
 async def list_assets(
-    principal: CurrentPrincipal,
+    principal: Annotated[TenantUser, Depends(require_permission("assets:read"))],
     db: DbSession,
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -63,7 +65,11 @@ async def list_assets(
 
 
 @router.get("/{asset_id}", response_model=AssetRead)
-async def get_asset(asset_id: uuid.UUID, principal: CurrentPrincipal, db: DbSession) -> AIAsset:
+async def get_asset(
+    asset_id: uuid.UUID,
+    principal: Annotated[TenantUser, Depends(require_permission("assets:read"))],
+    db: DbSession,
+) -> AIAsset:
     asset = await db.scalar(
         select(AIAsset).where(
             AIAsset.id == asset_id,
