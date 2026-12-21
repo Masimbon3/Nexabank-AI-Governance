@@ -5,7 +5,7 @@ from app.models.entities import AuditEvent
 
 
 def calculate_event_hash(previous_hash: str | None, canonical_payload: str) -> str:
-    material = f"{previous_hash or ''}{canonical_payload}".encode("utf-8")
+    material = f"{previous_hash or ''}{canonical_payload}".encode()
     return hashlib.sha256(material).hexdigest()
 
 
