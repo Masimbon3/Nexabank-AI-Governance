@@ -1,11 +1,11 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.auth import CurrentPrincipal, Principal
+from app.core.auth import CurrentPrincipal
 from app.db.session import get_db
 from app.models import AIAsset, AuditEvent
 from app.schemas.assets import AssetCreate, AssetRead
