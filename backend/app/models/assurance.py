@@ -1,7 +1,7 @@
 import uuid
 from datetime import date, datetime
 
-from sqlalchemy import Date, DateTime, ForeignKey, Index, String, Text, func
+from sqlalchemy import JSON, Date, DateTime, ForeignKey, Index, String, Text, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -21,7 +21,7 @@ class AssuranceAssessment(Base):
     system_name: Mapped[str] = mapped_column(String(200), nullable=False)
     objective: Mapped[str] = mapped_column(Text, nullable=False)
     scope: Mapped[str] = mapped_column(Text, nullable=False)
-    criteria: Mapped[list] = mapped_column(nullable=False, default=list)
+    criteria: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     status: Mapped[str] = mapped_column(String(30), nullable=False, default="draft")
     created_by: Mapped[str] = mapped_column(String(200), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
@@ -69,7 +69,7 @@ class AssuranceReport(Base):
     assessment_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("assurance_assessments.id", ondelete="CASCADE"), nullable=False
     )
-    report_version: Mapped[int] = mapped_column(nullable=False)
+    report_version: Mapped[int] = mapped_column(JSON, nullable=False)
     conclusion: Mapped[str] = mapped_column(String(40), nullable=False)
     executive_summary: Mapped[str] = mapped_column(Text, nullable=False)
     report_snapshot: Mapped[dict] = mapped_column(nullable=False)
