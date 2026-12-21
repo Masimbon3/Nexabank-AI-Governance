@@ -66,6 +66,7 @@ def upgrade() -> None:
         sa.Column("conclusion", sa.String(40), nullable=False),
         sa.Column("executive_summary", sa.Text(), nullable=False),
         sa.Column("report_snapshot", sa.JSON(), nullable=False),
+        sa.Column("snapshot_digest", sa.String(64), nullable=False),
         sa.Column("issued_by", sa.String(200), nullable=False),
         sa.Column("issued_at", sa.DateTime(timezone=True), server_default=sa.func.now()),
         sa.UniqueConstraint("tenant_id", "assessment_id", "report_version",
@@ -75,7 +76,23 @@ def upgrade() -> None:
     op.create_index("ix_reports_tenant_assessment", "assurance_reports", ["tenant_id", "assessment_id"])
 
 
+    op.execute("""
+        CREATE OR REPLACE FUNCTION nexa_assurance_report_immutable() RETURNS trigger AS $
+        BEGIN
+            RAISE EXCEPTION 'assurance_reports are immutable snapshots';
+        END;
+        $ LANGUAGE plpgsql
+    """)
+    op.execute("""
+        CREATE TRIGGER trg_assurance_report_immutable
+        BEFORE UPDATE OR DELETE ON assurance_reports FOR EACH ROW
+        EXECUTE FUNCTION nexa_assurance_report_immutable()
+    """)
+
+
 def downgrade() -> None:
+    op.execute("DROP TRIGGER IF EXISTS trg_assurance_report_immutable ON assurance_reports")
+    op.execute("DROP FUNCTION IF EXISTS nexa_assurance_report_immutable()")
     op.drop_index("ix_reports_tenant_assessment", table_name="assurance_reports")
     op.drop_index("ix_assurance_reports_tenant_id", table_name="assurance_reports")
     op.drop_table("assurance_reports")
