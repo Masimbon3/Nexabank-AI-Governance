@@ -41,7 +41,7 @@ Configure OIDC_ISSUER, OIDC_AUDIENCE and OIDC_JWKS_URL. The verified token must 
 - POST, GET /api/v1/evidence
 - POST /api/v1/evidence/{evidence_id}/verify
 - POST, GET /api/v1/evidence/{evidence_id}/links
-- GET /api/v1/audit/events, /api/v1/audit/verify and /api/v1/audit/export
+- POST, GET /api/v1/assessments\n- PATCH /api/v1/assessments/{assessment_id}/status\n- POST, GET /api/v1/assessments/{assessment_id}/findings\n- PATCH /api/v1/assessments/{assessment_id}/findings/{finding_id}/status\n- POST, GET /api/v1/assessments/{assessment_id}/reports\n- GET /api/v1/audit/events, /api/v1/audit/verify and /api/v1/audit/export
 
 ## Evidence and audit integrity
 Evidence registration stores provenance metadata and a SHA-256 digest. Evidence content is not stored. The verify endpoint accepts UTF-8 text, calculates its digest, compares it with the registered digest and records the result. Binary evidence requires a future streaming or object-storage verification path.
@@ -55,5 +55,5 @@ A digest match proves supplied content matches the registered digest. It does no
 ## Roles
 Tenant owners, security administrators and AI governance leads can manage evidence. Auditors can read evidence and audit records, but cannot change evidence. Incident responders and read-only executives have read access to evidence. Audit verification is restricted to tenant owners, security administrators, AI governance leads and auditors.
 
-## Production status
+## Assessment and assurance reporting\nAssessments capture the system under review, objective, scope and assessment criteria. Findings record a control reference, severity, description, recommendation, owner, due date, status and optional tenant-owned evidence record. Reports are issued as numbered snapshots so later finding changes do not silently alter an already issued report. Report issuance requires the assessment to be ready for review or closed. An effective conclusion is blocked while open or in-progress findings remain. Report conclusions remain accountable human-entered decisions, not automated certification.\n\n## Production status
 The platform is not production-ready. PostgreSQL migration execution, integration tests, row-level security, key custody, external source authentication, connector validation, rate limiting, observability, backup and restore testing, and independent security review remain outstanding.
