@@ -23,3 +23,7 @@ def test_read_only_executive_can_read_assessments_only() -> None:
     assert "assessments:read" in permissions
     assert "assessments:write" not in permissions
     assert "assessments:report" not in permissions
+
+def test_security_administrator_can_manage_assessments_and_reports() -> None:
+    permissions = ROLE_PERMISSIONS["security_administrator"]
+    assert {"assessments:read", "assessments:write", "assessments:report"} <= permissions
