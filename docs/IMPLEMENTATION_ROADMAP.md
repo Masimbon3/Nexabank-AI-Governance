@@ -62,7 +62,7 @@ Initial implementation committed on `nexa-foundation`:
 - Tenant-scoped audit event listing, chain verification and JSON export.
 - Least-privilege evidence and audit permissions.
 
-Limitations: digest matches prove content integrity against a registered digest, not source identity or truth. Authenticity requires trusted source authentication and collection controls. Audit-chain integrity depends on database permissions and backup protection. Independent signing, external anchoring, full assessment findings and assurance cases remain outstanding.
+Added assessment and assurance reporting workflow: tenant-scoped assessments, scoped criteria, severity-rated findings, remediation ownership and due dates, optional evidence references, controlled assessment states, and versioned report snapshots. Report issuance is restricted to authorised roles and requires review readiness. Open findings prevent an unqualified effective conclusion.\n\nLimitations: digest matches prove content integrity against a registered digest, not source identity or truth. Authenticity requires trusted source authentication and collection controls. Audit-chain integrity depends on database permissions and backup protection. Independent signing, external anchoring, external review signatures and complete assurance-case lifecycle remain outstanding.
 
 Exit criteria: an auditor can inspect the event chain, verify an evidence digest, and trace evidence to a control reference and related policy, risk or incident.
 
