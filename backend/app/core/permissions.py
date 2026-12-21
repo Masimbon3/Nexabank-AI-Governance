@@ -16,7 +16,7 @@ EVIDENCE_WRITE = {"evidence:write", "evidence:verify"}
 ROLE_PERMISSIONS: dict[str, set[str]] = {
     "tenant_owner": {
         "tenant:read", "tenant:manage", "members:read", "members:manage",
-        "assets:read", "assets:write", *AUDIT_READ, *EVIDENCE_READ, *EVIDENCE_WRITE,
+        "assets:read", "assets:write", *AUDIT_READ, *EVIDENCE_READ, *EVIDENCE_WRITE,\n        "assessments:read", "assessments:write", "assessments:report",
         "policies:read", "policies:write", "policies:activate", "policies:evaluate",
         "risks:read", "risks:write", "signals:read", "signals:write",
         "incidents:read", "incidents:write",
