@@ -3,8 +3,6 @@ from typing import Any, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-
-
 PolicyStatus = Literal["draft", "active", "suspended", "retired"]
 Severity = Literal["low", "medium", "high", "critical"]
 RuleOutcome = Literal["allow", "deny", "require_approval", "review"]
