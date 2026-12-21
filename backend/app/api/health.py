@@ -11,7 +11,7 @@ router = APIRouter()
 
 @router.get("/health/live")
 async def liveness() -> dict[str, str]:
-    return {"status": "ok"}
+    return {"status": "alive"}
 
 
 @router.get("/health/ready")
