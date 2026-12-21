@@ -58,7 +58,7 @@ The owner subject must match the identity provider's verified token subject. Do 
 - POST /api/v1/policies/{policy_id}/evaluate
 - POST /api/v1/risks and GET /api/v1/risks
 - PATCH /api/v1/risks/{risk_id}/status
-- POST /api/v1/signals and GET /api/v1/signals
+- POST /api/v1/signals and GET /api/v1/signals\n- PATCH /api/v1/signals/{signal_id}/status
 - POST /api/v1/incidents and GET /api/v1/incidents
 - PATCH /api/v1/incidents/{incident_id}
 - POST /api/v1/assets
