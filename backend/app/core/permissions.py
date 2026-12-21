@@ -12,39 +12,42 @@ from app.models.tenant import Tenant, TenantMembership
 AUDIT_READ = {"audit:read", "audit:verify"}
 EVIDENCE_READ = {"evidence:read"}
 EVIDENCE_WRITE = {"evidence:write", "evidence:verify"}
+ASSESSMENT_READ = {"assessments:read"}
+ASSESSMENT_WRITE = {"assessments:write", "assessments:report"}
 
 ROLE_PERMISSIONS: dict[str, set[str]] = {
     "tenant_owner": {
         "tenant:read", "tenant:manage", "members:read", "members:manage",
-        "assets:read", "assets:write", *AUDIT_READ, *EVIDENCE_READ, *EVIDENCE_WRITE,\n        "assessments:read", "assessments:write", "assessments:report",
+        "assets:read", "assets:write", *AUDIT_READ, *EVIDENCE_READ, *EVIDENCE_WRITE,
+        *ASSESSMENT_READ, *ASSESSMENT_WRITE,
         "policies:read", "policies:write", "policies:activate", "policies:evaluate",
         "risks:read", "risks:write", "signals:read", "signals:write",
         "incidents:read", "incidents:write",
     },
     "security_administrator": {
         "tenant:read", "members:read", "assets:read", "assets:write",
-        *AUDIT_READ, *EVIDENCE_READ, *EVIDENCE_WRITE,
+        *AUDIT_READ, *EVIDENCE_READ, *EVIDENCE_WRITE, *ASSESSMENT_READ, *ASSESSMENT_WRITE,
         "policies:read", "policies:write", "policies:activate", "policies:evaluate",
         "risks:read", "risks:write", "signals:read", "signals:write",
         "incidents:read", "incidents:write",
     },
     "ai_governance_lead": {
         "tenant:read", "assets:read", "assets:write", *AUDIT_READ,
-        *EVIDENCE_READ, *EVIDENCE_WRITE,
+        *EVIDENCE_READ, *EVIDENCE_WRITE, *ASSESSMENT_READ, *ASSESSMENT_WRITE,
         "policies:read", "policies:write", "policies:activate", "policies:evaluate",
         "risks:read", "risks:write", "signals:read", "incidents:read",
     },
     "auditor": {
-        "tenant:read", "assets:read", *AUDIT_READ, *EVIDENCE_READ,
+        "tenant:read", "assets:read", *AUDIT_READ, *EVIDENCE_READ, *ASSESSMENT_READ,
         "policies:read", "policies:evaluate", "risks:read", "signals:read", "incidents:read",
     },
     "incident_responder": {
-        "tenant:read", "assets:read", *AUDIT_READ, *EVIDENCE_READ,
+        "tenant:read", "assets:read", *AUDIT_READ, *EVIDENCE_READ, *ASSESSMENT_READ,
         "policies:read", "policies:evaluate", "risks:read", "signals:read", "signals:write",
         "incidents:read", "incidents:write",
     },
     "read_only_executive": {
-        "tenant:read", "assets:read", *EVIDENCE_READ,
+        "tenant:read", "assets:read", *EVIDENCE_READ, *ASSESSMENT_READ,
         "policies:read", "risks:read", "signals:read", "incidents:read",
     },
 }
