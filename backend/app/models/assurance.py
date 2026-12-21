@@ -73,5 +73,6 @@ class AssuranceReport(Base):
     conclusion: Mapped[str] = mapped_column(String(40), nullable=False)
     executive_summary: Mapped[str] = mapped_column(Text, nullable=False)
     report_snapshot: Mapped[dict] = mapped_column(JSON, nullable=False)
+    snapshot_digest: Mapped[str] = mapped_column(String(64), nullable=False)
     issued_by: Mapped[str] = mapped_column(String(200), nullable=False)
     issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
