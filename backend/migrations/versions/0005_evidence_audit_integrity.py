@@ -43,7 +43,7 @@ def upgrade() -> None:
             "created_at": row["created_at"].isoformat() if row["created_at"] else None,
         }
         canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str)
-        digest = hashlib.sha256(f"{previous or ''}{canonical}".encode("utf-8")).hexdigest()
+        digest = hashlib.sha256(f"{previous or ''}{canonical}".encode()).hexdigest()
         connection.execute(sa.text("""
             UPDATE audit_events SET sequence_number=:seq, previous_hash=:prev,
                 event_hash=:digest, canonical_payload=:payload WHERE id=:id
